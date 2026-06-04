@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global App Quality Assurance Platform</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --accent-color: #fbbc05;
+            --danger-color: #ea4335;
+            --wheel-border: #ff0055;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            padding-bottom: 70px;
+        }
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .container { padding: 20px; }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        h2, h3 { margin-bottom: 15px; color: var(--primary-color); }
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-success { background-color: var(--secondary-color); }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        /* Auth Screen */
+        .auth-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+        .verify-box {
+            display: flex;
+            gap: 10px;
+        }
+        .v-code {
+            background: linear-gradient(45deg, #fbbc05, #ea4335);
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+        }
+        /* Top Bar & Balance Card */
+        .top-navbar {
+            background-color: var(--card-bg);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .balance-display {
+            text-align: center;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .balance-amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        /* Home Action Buttons */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .action-btn {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            padding: 15px 5px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        /* Navigation Bottom Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #333;
+            z-index: 1000;
+        }
+        .nav-item {
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            flex: 1;
+            padding: 10px 0;
+        }
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        /* VIP Grids */
+        .vip-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .vip-card {
+            background: #252525;
+            border-left: 5px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+        .vip-card.active-vip {
+            border-left-color: var(--secondary-color);
+            background: #1e2d24;
+        }
+        .vip-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .vip-body-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .vip-btn-invest {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            width: auto;
+            margin-top: 0;
+        }
+        .vip-btn-invest:disabled {
+            background-color: #444;
+            color: #888;
+            cursor: not-allowed;
+        }
+        /* Deposit Sub-options */
+        .amount-chips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .chip {
+            background-color: #333;
+            padding: 8px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .chip:hover { background-color: var(--primary-color); }
+        .copy-box {
+            display: flex;
+            background: #2d2d2d;
+            padding: 10px;
+            border-radius: 8px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        /* Table Design for Team & Trans */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th { color: var(--primary-color); }
+        /* Task styling */
+        .survey-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            background: #2d2d2d;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        .survey-radios label {
+            display: inline;
+            margin-left: 5px;
+            color: white;
+            cursor: pointer;
+        }
+        .app-img-placeholder {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #1a73e8, #34a853);
+            border-radius: 15px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        /* ADVANCED LUCKY WHEEL COMPONENT WITH BULB EFFECTS */
+        .wheel-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto;
+            position: relative;
+            max-width: 340px;
+        }
+        .wheel-outer-ring {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #111;
+            padding: 12px;
+            box-shadow: 0 0 25px var(--wheel-border), inset 0 0 15px #000;
+            position: relative;
+            animation: ringGlow 3s ease-in-out infinite alternate;
+        }
+        /* Blinking Bulbs Styling Around Wheel */
+        .bulb {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #fff;
+            box-shadow: 0 0 8px #fff;
+        }
+        .bulb:nth-child(odd) { animation: bulbBlinkOdd 0.6s infinite alternate; }
+        .bulb:nth-child(even) { animation: bulbBlinkEven 0.8s infinite alternate; }
+        
+        /* Bulb Positions on Radius */
+        .b1 { top: 2px; left: 50%; transform: translateX(-50%); }
+        .b2 { right: 40px; top: 40px; }
+        .b3 { right: 2px; top: 50%; transform: translateY(-50%); }
+        .b4 { right: 40px; bottom: 40px; }
+        .b5 { bottom: 2px; left: 50%; transform: translateX(-50%); }
+        .b6 { left: 40px; bottom: 40px; }
+        .b7 { left: 2px; top: 50%; transform: translateY(-50%); }
+        .b8 { left: 40px; top: 40px; }
+        .wheel-canvas-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #fff;
+        }
+        #wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transition: transform 5s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 25px solid #ffcc00;
+            z-index: 10;
+            filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.5));
+        }
+        .wheel-center-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #fff 30%, #e60067 80%);
+            border-radius: 50%;
+            z-index: 11;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+            text-shadow: 1px 1px 2px #000;
+            user-select: none;
+            border: 2px solid #fff;
+        }
+        @keyframes ringGlow {
+            0% { box-shadow: 0 0 15px var(--wheel-border); }
+            100% { box-shadow: 0 0 30px #00ffff; }
+        }
+        @keyframes bulbBlinkOdd {
+            0% { background-color: #ff0055; box-shadow: 0 0 10px #ff0055; }
+            100% { background-color: #ffcc00; box-shadow: 0 0 2px #ffcc00; }
+        }
+        @keyframes bulbBlinkEven {
+            0% { background-color: #00ffff; box-shadow: 0 0 10px #00ffff; }
+            100% { background-color: #34a853; box-shadow: 0 0 2px #34a853; }
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+    <div id="auth-section" class="container">
+        <div id="register-card" class="card auth-container">
+            <h2>መመዝገቢያ (Register)</h2>
+            <div class="form-group">
+                <label>ሙሉ ስም</label>
+                <input type="text" id="reg-fullname" placeholder="ሙሉ ስም ያስገቡ">
+            </div>
+            <div class="form-group">
+                <label>ስልክ ቁጥር</label>
+                <input type="text" id="reg-phone" placeholder="09xxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>የይለፍ ቃል (Password)</label>
+                <input type="password" id="reg-pass" placeholder="Password">
+            </div>
+            <div class="form-group">
+                <label>የግብዣ ኮድ (Invitation Code)</label>
+                <input type="text" id="reg-invite" placeholder="Invitation Code">
+            </div>
+            <div class="form-group">
+                <label>ማረጋገጫ ኮድ (Verification Code)</label>
+                <div class="verify-box">
+                    <input type="text" id="reg-vcode-input" placeholder="ኮዱን ይተይቡ">
+                    <div id="generated-vcode" class="v-code" onclick="generateCaptcha()">1234</div>
+                </div>
+                <small style="color:var(--text-muted); cursor:pointer;" onclick="autoFillCaptcha()">👉 ኮዱን እራሱ እንዲሞላው እዚህ ይንኩት</small>
+            </div>
+            <button class="btn" onclick="handleRegister()">ይመዝገቡ</button>
+            <p style="margin-top:15px; text-align:center; font-size:14px; color:var(--text-muted)">
+                አካውንት አለዎት? <span style="color:var(--primary-color); cursor:pointer;" onclick="toggleAuthMode('login')">ይግቡ</span>
+            </p>
+        </div>
+        <div id="login-card" class="card auth-container hidden">
+            <h2>መግቢያ (Login)</h2>
+            <div class="form-group">
+                <label>ስልክ ቁጥር</label>
+                <input type="text" id="login-phone" placeholder="09xxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>የይለፍ ቃል (Password)</label>
+                <input type="password" id="login-pass" placeholder="Password">
+            </div>
+            <button class="btn btn-success" onclick="handleLogin()">ይግቡ</button>
+            <p style="margin-top:15px; text-align:center; font-size:14px; color:var(--text-muted)">
+                አካውንት የለዎትም? <span style="color:var(--primary-color); cursor:pointer;" onclick="toggleAuthMode('reg')">ይመዝገቡ</span>
+            </p>
+        </div>
+    </div>
+    <div id="main-app" class="hidden">
+        
+        <div class="top-navbar">
+            <span id="user-display-id" style="font-weight:bold; color:var(--accent-color);">ID: --</span>
+            <span id="current-time-display" style="font-size:12px; color:var(--text-muted);">Time</span>
+        </div>
+        <div id="page-home" class="container page-content">
+            <div class="balance-display card">
+                <div>የአካውንትዎ አጠቃላይ ሚዛን</div>
+                <div class="balance-amount"><span id="wallet-balance">0.00</span> ETB</div>
+                <div style="font-size:13px; opacity:0.9;" id="home-vip-level">ደረጃ: VIP 0</div>
+                <div style="font-size:11px; opacity:0.7;" id="home-vip-days">ቀሪ ቀናት: 0 ቀን</div>
+            </div>
+            <div class="action-grid">
+                <div class="action-btn" onclick="openDepositModal()">💰<br>Deposit</div>
+                <div class="action-btn" onclick="openWithdrawModal()">🏦<br>Withdraw</div>
+                <div class="action-btn" onclick="switchPage('transactions')">📜<br>Transactions</div>
+            </div>
+            <div id="deposit-box" class="card hidden">
+                <h3>ገቢ ማድረጊያ (Deposit)</h3>
+                <div class="copy-box">
+                    <div>
+                        <small style="color:var(--text-muted)">CBE አካውንት ቁጥር:</small><br>
+                        <strong id="cbe-acc">1000373300164</strong> (Ychilal Nibret)
+                    </div>
+                    <button class="btn" style="width:auto; padding:5px 10px; margin:0; font-size:12px;" onclick="copyAccount()">ኮፒ</button>
+                </div>
+                
+                <label>የ VIP መጠን ይምረጡ</label>
+                <div class="amount-chips">
+                    <div class="chip" onclick="selectDepAmount(500)">VIP1 (500)</div>
+                    <div class="chip" onclick="selectDepAmount(1000)">VIP2 (1000)</div>
+                    <div class="chip" onclick="selectDepAmount(3000)">VIP3 (3000)</div>
+                    <div class="chip" onclick="selectDepAmount(6000)">VIP4 (6000)</div>
+                    <div class="chip" onclick="selectDepAmount(10000)">VIP5 (10000)</div>
+                    <div class="chip" onclick="selectDepAmount(30000)">VIP6 (30000)</div>
+                    <div class="chip" onclick="selectDepAmount(50000)">VIP7 (50000)</div>
+                    <div class="chip" onclick="selectDepAmount(100000)">VIP8 (100000)</div>
+                    <div class="chip" onclick="selectDepAmount(500000)">VIP9 (500000)</div>
+                    <div class="chip" onclick="selectDepAmount(1000000)">VIP10 (1e6)</div>
+                </div>
+                <div class="form-group">
+                    <label>የብር መጠን (ከ 500 ETB ጀምሮ)</label>
+                    <input type="number" id="dep-amount" min="500" placeholder="የገንዘብ መጠን">
+                </div>
+                <div class="form-group">
+                    <label>FT ወይም የባንክ መልዕክት (Txn Ref / Message)</label>
+                    <input type="text" id="dep-msg" placeholder="የባንክ ማስተላለፊያ ማረጋገጫ ቁጥር">
+                </div>
+                <button class="btn btn-success" onclick="submitDeposit()">አስረክብ (Submit)</button>
+                <button class="btn" style="background:#444;" onclick="document.getElementById('deposit-box').classList.add('hidden')">ዝጋ</button>
+            </div>
+            <div id="withdraw-box" class="card hidden">
+                <h3>ወጪ ማድረጊያ (Withdraw)</h3>
+                <div style="color:var(--accent-color); font-size:12px; margin-bottom:10px;">
+                    * የውጪ ማዘዣ ሰዓት ከሰኞ - ቅዳሜ (9:00 AM - 9:00 PM) ብቻ። እሑድ ዝግ ነው። የባንክ አገልግሎት ክፍያ 10% ይቆረጣል።
+                </div>
+                <div id="bank-save-section">
+                    <h4>የባንክ መረጃ መሙያ</h4>
+                    <div class="form-group">
+                        <label>የባንክ ሙሉ ስም</label>
+                        <input type="text" id="w-fullname" placeholder="የሂሳብ ባለቤት ስም">
+                    </div>
+                    <div class="form-group">
+                        <label>የባንክ አማራጭ</label>
+                        <select id="w-bank-name">
+                            <option value="CBE">CBE (የኢትዮጵያ ንግድ ባንክ)</option>
+                            <option value="Telebirr">Telebirr (ቴሌብር)</option>
+                            <option value="Abyssinia">Abyssinia (አቢሲኒያ ባንክ)</option>
+                            <option value="Amhara bank">Amhara bank (አማራ ባንክ)</option>
+                            <option value="Oromia">Oromia (ኦሮሚያ ባንክ)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>የአካውንት ቁጥር / ስልክ ቁጥር</label>
+                        <input type="text" id="w-acc-num" placeholder="Account or Phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>የወጪ ባለ 6 አሃዝ ሚስጥር ቁጥር (6-Digit PIN)</label>
+                        <input type="password" id="w-pin-setup" maxlength="6" placeholder="******">
+                    </div>
+                    <button class="btn" onclick="saveBankDetails()">መረጃ አስቀምጥ (Save)</button>
+                </div>
+                <div id="bank-request-section" class="hidden" style="margin-top:15px; border-top:1px solid #444; padding-top:15px;">
+                    <h4>የወጪ ጥያቄ ማቅረቢያ</h4>
+                    <div class="form-group">
+                        <label>የብር መጠን (ከ 150 ETB ጀምሮ)</label>
+                        <input type="number" id="w-amount" min="150" placeholder="የምን ያህል ብር መውጣት ይፈልጋሉ?">
+                    </div>
+                    <div class="form-group">
+                        <label>የወጪ ፒን ቁጥር (PIN)</label>
+                        <input type="password" id="w-pin-confirm" maxlength="6" placeholder="******">
+                    </div>
+                    <button class="btn btn-success" onclick="submitWithdrawal()">ወጪ ጠይቅ (Withdraw)</button>
+                </div>
+                <button class="btn" style="background:#444; margin-top:5px;" onclick="document.getElementById('withdraw-box').classList.add('hidden')">ዝጋ</button>
+            </div>
+            <div class="card" style="font-size:14px; line-height:1.6;">
+                <h3 style="color:var(--secondary-color)">ስለ መድረኩ መመሪያ</h3>
+                <p>እንኳን ወደ አለምአቀፍ መተግበሪያዎች የጥራት ማረጋገጫ መድረክ በደህና መጡ። እዚህ ተጠቃሚዎች ከፍተኛ ዋጋ ያላቸውን ዓለም አቀፍ አፖች ለመመርመር "የመረጃ ጥራት ዋስትና ዲፖዚት" ያስይዛሉ።</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>ሁሉም የቪአይፒ ጥቅሎች ለ <strong>120 ቀናት</strong> ይሰራሉ።</li>
+                    <li>አዲስ ዲፖዚት ለማድረግ የቀደመው ዲፖዚት ተደርጎ <strong>120 ቀናት</strong> መሙላት አለበት።</li>
+                    <li>በቀን 1 ጊዜ የዳሰሳ ጥናት ጥያቄዎችን በመመለስ <strong>3%</strong> የቀን ገቢ ያግኙ።</li>
+                </ul>
+            </div>
+        </div>
+        <div id="page-vip" class="container page-content hidden">
+            <h2>የኢንቨስትመንት ደረጃዎች (VIP Packages)</h2>
+            <div class="vip-grid" id="vip-cards-container"></div>
+        </div>
+        <div id="page-task" class="container page-content hidden">
+            <h2>የእለት ተግባር (Daily Tasks)</h2>
+            <div id="task-eligible-section">
+                <div class="card" id="task-box-active">
+                    <div style="display:flex; justify-content:space-between;">
+                        <span id="task-vip-badge" style="font-weight:bold; color:var(--accent-color);">VIP 0</span>
+                        <span style="color:var(--text-muted); font-size:13px;">የዛሬ ስራ: <span id="task-count">0/1</span></span>
+                    </div>
+                    
+                    <div id="task-survey-inner" style="margin-top:15px;">
+                        <div class="app-img-placeholder" id="app-logo-box">A</div>
+                        <h4 style="text-align:center; margin-bottom:15px;" id="app-name-display">የመተግበሪያ ግምገማ</h4>
+                        
+                        <div class="survey-option">
+                            <span>1. የአፑን ምስል እና አጠቃላይ ገጽታ እንዴት አዩት ጥሩ ነው?</span>
+                            <div class="survey-radios">
+                                <input type="radio" name="q1" id="q1-yes" value="yes"><label for="q1-yes">አዎ</label>
+                                <input type="radio" name="q1" id="q1-no" value="no"><label for="q1-no">አይደለም</label>
+                            </div>
+                        </div>
+                        <div class="survey-option">
+                            <span>2. የአሰራር ፍጥነቱን (Speed) እንዴት ተመለከቱት?</span>
+                            <div class="survey-radios">
+                                <input type="radio" name="q2" id="q2-yes" value="yes"><label for="q2-yes">አዎ</label>
+                                <input type="radio" name="q2" id="q2-no" value="no"><label for="q2-no">አይደለም</label>
+                            </div>
+                        </div>
+                        <div class="survey-option">
+                            <span>3. ለአጠቃቀም ቀላል ነው ወይስ ከባድ?</span>
+                            <div class="survey-radios">
+                                <input type="radio" name="q3" id="q3-yes" value="yes"><label for="q3-yes">አዎ</label>
+                                <input type="radio" name="q3" id="q3-no" value="no"><label for="q3-no">አይደለም</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-success" style="margin-top:15px;" onclick="submitDailyTask()">ግምገማውን ጨርስ (Submit Task)</button>
+                    </div>
+                    <div id="task-completed-msg" class="hidden" style="text-align:center; padding:30px 10px; color:var(--secondary-color); font-weight:bold;">
+                        🎉 የዛሬው የስራ ኮታዎን በተሳካ ሁኔታ አጠናቀዋል። ነገ በተመሳሳይ ሰዓት ይመለሱ!
+                    </div>
+                </div>
+            </div>
+            <div id="task-locked-section" class="card hidden" style="text-align:center; padding:30px;">
+                <p style="color:var(--danger-color); font-weight:bold;">ምንም ገቢ ያለው የ VIP ጥቅል አልገዙም!</p>
+            </div>
+        </div>
+        <div id="page-team" class="container page-content hidden">
+            <h2>የቡድን መረጃ እና ኮሚሽኖች (Team Bar)</h2>
+            
+            <div class="card" style="text-align: center;">
+                <h3 style="color: var(--accent-color); margin-bottom: 5px;">የዕድል ተሽከርካሪ ክበብ (Lucky Wheel)</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">የ A አባል ሲጋብዙ የተጋባዡን የቀን ገቢ ዕድል ለመውሰድ መሃሉን ይጫኑ!</p>
+                
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer"></div>
+                    <div class="wheel-outer-ring">
+                        <div class="bulb b1"></div>
+                        <div class="bulb b2"></div>
+                        <div class="bulb b3"></div>
+                        <div class="bulb b4"></div>
+                        <div class="bulb b5"></div>
+                        <div class="bulb b6"></div>
+                        <div class="bulb b7"></div>
+                        <div class="bulb b8"></div>
+                        
+                        <div class="wheel-canvas-container">
+                            <canvas id="wheel-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="wheel-center-btn" onclick="spinLuckyWheel()">START</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="background:#111; border:1px solid #333;">
+                <h4 style="color:var(--accent-color)">የግብዣ እና የተግባር ህግ መዋቅር</h4>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:5px; line-height:1.5;">
+                    - የግብዣ ኮሚሽን: Level A = 8% | Level B = 1% | Level C = 1% <br>
+                    - የተግባር (Task) ኮሚሽን: Level A = 4% | Level B = 1% | Level C = 1%
+                </div>
+            </div>
+            <div class="card">
+                <h3>የእርስዎ ተጋባዦች ዝርዝር (A, B, C Levels)</h3>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ስልክ ቁጥር</th>
+                                <th>ደረጃ (Level)</th>
+                                <th>የግብዣ ኮሚሽን</th>
+                                <th>የተግባር ኮሚሽን</th>
+                            </tr>
+                        </thead>
+                        <tbody id="team-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="page-transactions" class="container page-content hidden">
+            <h2>የገንዘብ እንቅስቃሴዎች (Transactions)</h2>
+            <div class="card">
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>አይነት</th>
+                                <th>መጠን (ETB)</th>
+                                <th>ሁኔታ (Status)</th>
+                                <th>ቀን እና ሰዓት</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trans-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="page-account" class="container page-content hidden">
+            <h2>የግል መገለጫ (Account Info)</h2>
+            <div class="card" style="text-align:center;">
+                <div style="width:70px; height:70px; background:#444; border-radius:50%; margin:0 auto 10px auto; display:flex; align-items:center; justify-content:center; font-size:30px;">👤</div>
+                <h3 id="profile-name">--</h3>
+                <p id="profile-phone" style="color:var(--text-muted); margin-bottom:5px;">--</p>
+            </div>
+            <div class="card">
+                <div style="margin-bottom:12px;">
+                    <small style="color:var(--text-muted)">የተጠቃሚ መለያ ቁጥር (ID):</small>
+                    <div style="font-weight:bold; font-size:18px;" id="profile-id">ID: --</div>
+                </div>
+                <hr style="border-color:#333; margin:10px 0;">
+                <div>
+                    <small style="color:var(--text-muted)">የግብዣ ሊንክ (Invitation Link):</small>
+                    <div style="background:#2d2d2d; padding:10px; border-radius:8px; font-size:12px; word-break:break-all; margin-top:5px; display:flex; justify-content:space-between; align-items:center;">
+                        <span id="invite-url">--</span>
+                        <button class="btn" style="width:auto; padding:5px 10px; margin:0; font-size:12px;" onclick="copyInviteLink()">ኮፒ</button>
+                    </div>
+                </div>
+            </div>
+            <button class="btn" style="background-color:var(--danger-color)" onclick="handleLogout()">ከአካውንት ውጣ (Logout)</button>
+        </div>
+        <div class="bottom-nav">
+            <div class="nav-item active" id="nav-home" onclick="switchPage('home')">🏠<br>Home</div>
+            <div class="nav-item" id="nav-vip" onclick="switchPage('vip')">💎<br>VIP Bar</div>
+            <div class="nav-item" id="nav-task" onclick="switchPage('task')">📋<br>Task Bar</div>
+            <div class="nav-item" id="nav-team" onclick="switchPage('team')">👥<br>Team Bar</div>
+            <div class="nav-item" id="nav-account" onclick="switchPage('account')">👤<br>Account</div>
+        </div>
+    </div>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_Fi9Qrc-IF7xgpcTQLg0TkhQCwFuvFIw",
+            authDomain: "gaqa-3a17c.firebaseapp.com",
+            databaseURL: "https://gaqa-3a17c-default-rtdb.firebaseio.com",
+            projectId: "gaqa-3a17c",
+            storageBucket: "gaqa-3a17c.firebasestorage.app",
+            messagingSenderId: "536961464793",
+            appId: "1:536961464793:web:0085bc2cc2f5e7cd9681c8",
+            measurementId: "G-PNVX0X82GQ"
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Constants Matrix
+        const VIP_DATA = [
+            { id: 1, cost: 500 }, { id: 2, cost: 1000 }, { id: 3, cost: 3000 },
+            { id: 4, cost: 6000 }, { id: 5, cost: 10000 }, { id: 6, cost: 30000 },
+            { id: 7, cost: 50000 }, { id: 8, cost: 100000 }, { id: 9, cost: 500000 },
+            { id: 10, cost: 1000000 }
+        ];
+        const APPS_LIST = [
+            "TikTok Lite Pro", "WhatsApp Global Business", "Binance Secure Wallet", 
+            "Telegram Premium Matrix", "Google Chrome Dev-Edition", "Meta Horizon MetaVerse", 
+            "Netflix Quantum Streaming", "Adobe Photoshop AI Mobile", "X Pro Global Feed", "Uber Driver Core"
+        ];
+        
+        // Wheel Matrix Elements
+        const WHEEL_REWARDS = [15, 30, 90, 180, 300, 900, 1500, 3000, 15000, 30000];
+        const WHEEL_COLORS = ["#ff0055", "#1a73e8", "#34a853", "#fbbc05", "#9c27b0", "#e91e63", "#00bcd4", "#ff5722", "#4caf50", "#607d8b"];
+
+        // State Machine
+        let currentUser = null;
+        let currentUserId = null;
+        let generatedCaptchaCode = "";
+        let isWheelSpinning = false;
+
+        window.onload = function() {
+            generateCaptcha();
+            checkSession();
+            setInterval(updateClock, 1000);
+            drawWheel();
+        };
+
+        function updateClock() {
+            const d = new Date();
+            document.getElementById('current-time-display').innerText = d.toLocaleString('en-US', { hour12: true });
+        }
+
+        function generateCaptcha() {
+            generatedCaptchaCode = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('generated-vcode').innerText = generatedCaptchaCode;
+        }
+
+        function autoFillCaptcha() {
+            document.getElementById('reg-vcode-input').value = generatedCaptchaCode;
+        }
+
+        function toggleAuthMode(mode) {
+            if(mode === 'login') {
+                document.getElementById('register-card').classList.add('hidden');
+                document.getElementById('login-card').classList.remove('hidden');
+            } else {
+                document.getElementById('login-card').classList.add('hidden');
+                document.getElementById('register-card').classList.remove('hidden');
+            }
+        }
+
+        function generateUniqueId() {
+            return "ID" + Math.floor(100000 + Math.random() * 900000);
+        }
+
+        function generateInviteCode() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        function checkSession() {
+            const savedId = localStorage.getItem('gaqa_uid');
+            if(savedId) {
+                listenToUser(savedId);
+            }
+        }
+
+        function listenToUser(uid) {
+            database.ref('users/' + uid).on('value', (snapshot) => {
+                const data = snapshot.val();
+                if(data) {
+                    currentUser = data;
+                    currentUserId = uid; // Ensure ID binds properly
+                    renderApp();
+                }
+            });
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('reg-fullname').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+            const invite = document.getElementById('reg-invite').value.trim();
+            const vcode = document.getElementById('reg-vcode-input').value.trim();
+
+            if(!name || !phone || !pass || !vcode) {
+                alert("እባክዎ ሁሉንም መረጃዎች በትክክል ይሙሉ!");
+                return;
+            }
+            if(vcode !== generatedCaptchaCode) {
+                alert("የማረጋገጫ ኮድ አልተዛመደም!");
+                generateCaptcha();
+                return;
+            }
+
+            database.ref('users').orderByChild('phone').equalTo(phone).once('value', (snap) => {
+                if(snap.exists()) {
+                    alert("ይህ ስልክ ቁጥር አስቀድሞ ተመዝግቧል!");
+                    return;
+                }
+
+                if(invite) {
+                    database.ref('users').orderByChild('inviteCode').equalTo(invite).once('value', (inviteSnap) => {
+                        if(!inviteSnap.exists()) {
+                            alert("የተሳሳተ የግብዣ ኮድ ነው!");
+                        } else {
+                            const parentId = Object.keys(inviteSnap.val())[0];
+                            proceedRegistration(name, phone, pass, parentId);
+                        }
+                    });
+                } else {
+                    proceedRegistration(name, phone, pass, "NONE");
+                }
+            });
+        }
+
+        function proceedRegistration(name, phone, pass, parentId) {
+            const uid = generateUniqueId();
+            const inviteCode = generateInviteCode();
+            
+            const newUser = {
+                uid: uid,
+                name: name,
+                phone: phone,
+                password: pass,
+                inviteCode: inviteCode,
+                referrer: parentId,
+                balance: 0.00,
+                vipLevel: 0,
+                vipExpiry: 0,
+                luckySpins: 0,
+                lastTaskDate: "NEVER",
+                taskCount: 0
+            };
+
+            database.ref('users/' + uid).set(newUser).then(() => {
+                alert("ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል! አሁን መግባት ይችላሉ።");
+                toggleAuthMode('login');
+            });
+        }
+
+        function handleLogin() {
+            const phone = document.getElementById('login-phone').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+
+            if(!phone || !pass) {
+                alert("እባክዎ ስልክ እና ፓስወርድ ያስገቡ!");
+                return;
+            }
+
+            database.ref('users').orderByChild('phone').equalTo(phone).once('value', (snap) => {
+                if(!snap.exists()) {
+                    alert("ተጠቃሚው አልተገኘም!");
+                    return;
+                }
+                const ukey = Object.keys(snap.val())[0];
+                const udata = snap.val()[ukey];
+
+                if(udata.password === pass) {
+                    localStorage.setItem('gaqa_uid', ukey);
+                    listenToUser(ukey);
+                } else {
+                    alert("የይለፍ ቃል አልተዛመደም!");
+                }
+            });
+        }
+
+        function renderApp() {
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+
+            // ID Undefined Fix
+            const displayedId = currentUser.uid || currentUserId;
+            document.getElementById('user-display-id').innerText = "ID: " + displayedId;
+            document.getElementById('wallet-balance').innerText = currentUser.balance.toFixed(2);
+            document.getElementById('home-vip-level').innerText = "ደረጃ: VIP " + currentUser.vipLevel;
+            
+            let daysLeft = 0;
+            if(currentUser.vipExpiry > Date.now()) {
+                daysLeft = Math.ceil((currentUser.vipExpiry - Date.now()) / (1000 * 60 * 60 * 24));
+            }
+            document.getElementById('home-vip-days').innerText = "ቀሪ ቀናት: " + daysLeft + " ቀን";
+
+            // Profile Screen Info
+            document.getElementById('profile-name').innerText = currentUser.name;
+            document.getElementById('profile-phone').innerText = currentUser.phone;
+            document.getElementById('profile-id').innerText = "ID: " + displayedId;
+            
+            const baseUrl = window.location.href.split('?')[0];
+            document.getElementById('invite-url').innerText = baseUrl + "?ref=" + currentUser.inviteCode;
+
+            // Bank display toggle
+            if(currentUser.bankName) {
+                document.getElementById('bank-save-section').classList.add('hidden');
+                document.getElementById('bank-request-section').classList.remove('hidden');
+            } else {
+                document.getElementById('bank-save-section').classList.remove('hidden');
+                document.getElementById('bank-request-section').classList.add('hidden');
+            }
+
+            renderVipCards();
+            renderTasks();
+            buildTeamAndTransactions();
+        }
+
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(p => p.classList.add('hidden'));
+            
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+
+            const navs = document.querySelectorAll('.nav-item');
+            navs.forEach(n => n.classList.remove('active'));
+            
+            const targetNav = document.getElementById('nav-' + pageId);
+            if(targetNav) targetNav.classList.add('active');
+        }
+
+        function openDepositModal() {
+            document.getElementById('deposit-box').classList.remove('hidden');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openWithdrawModal() {
+            document.getElementById('withdraw-box').classList.remove('hidden');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function selectDepAmount(amt) {
+            document.getElementById('dep-amount').value = amt;
+        }
+
+        function copyAccount() {
+            const txt = document.getElementById('cbe-acc').innerText;
+            navigator.clipboard.writeText(txt);
+            alert("የባንክ አካውንት ቁጥሩ ኮፒ ተደርጓል!");
+        }
+
+        function copyInviteLink() {
+            const txt = document.getElementById('invite-url').innerText;
+            navigator.clipboard.writeText(txt);
+            alert("የግብዣ ሊንክዎ ኮፒ ተደርጓል!");
+        }
+
+        function submitDeposit() {
+            const amt = parseFloat(document.getElementById('dep-amount').value);
+            const msg = document.getElementById('dep-msg').value.trim();
+
+            if(!amt || amt < 500) {
+                alert("እባክዎ ትክክለኛ መጠን ያስገቡ (በትንሹ 500 ETB)!");
+                return;
+            }
+            if(!msg) {
+                alert("እባክዎ የባንክ ማረጋገጫ መልዕክት ወይም FT ቁጥር ያስገቡ!");
+                return;
+            }
+
+            const txnId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+            const depositRequest = {
+                type: "Deposit",
+                amount: amt,
+                status: "Pending",
+                timestamp: Date.now(),
+                message: msg,
+                userId: currentUserId,
+                userPhone: currentUser.phone
+            };
+
+            database.ref('transactions/' + txnId).set(depositRequest).then(() => {
+                alert("የዲፖዚት ጥያቄዎ በተሳካ ሁኔታ ቀርቧል። በአስተዳዳሪው ሲረጋገጥ በሂሳብዎ ላይ ይደመራል!");
+                document.getElementById('deposit-box').classList.add('hidden');
+                document.getElementById('dep-amount').value = "";
+                document.getElementById('dep-msg').value = "";
+            });
+        }
+
+        function saveBankDetails() {
+            const fname = document.getElementById('w-fullname').value.trim();
+            const bname = document.getElementById('w-bank-name').value;
+            const acc = document.getElementById('w-acc-num').value.trim();
+            const pin = document.getElementById('w-pin-setup').value.trim();
+
+            if(!fname || !acc || pin.length !== 6) {
+                alert("እባክዎ ሁሉንም የባንክ መረጃዎች እና ባለ 6 አሃዝ ፒን በትክክል ይሙሉ!");
+                return;
+            }
+
+            database.ref('users/' + currentUserId).update({
+                bankFullName: fname,
+                bankName: bname,
+                bankAccount: acc,
+                withdrawPin: pin
+            }).then(() => {
+                alert("የባንክ መረጃዎ በደህና ተቀምጧል!");
+            });
+        }
+
+        function submitWithdrawal() {
+            const amt = parseFloat(document.getElementById('w-amount').value);
+            const pin = document.getElementById('w-pin-confirm').value.trim();
+
+            if(!amt || amt < 150) {
+                alert("አነስተኛው የወጪ መጠን 150 ETB ነው!");
+                return;
+            }
+            if(amt > currentUser.balance) {
+                alert("በአካውንትዎ ላይ በቂ ገንዘብ የለም!");
+                return;
+            }
+            if(pin !== currentUser.withdrawPin) {
+                alert("የያስገቡት የደህንነት ፒን ቁጥር የተሳሳተ ነው!");
+                return;
+            }
+
+            const d = new Date();
+            const day = d.getDay(); 
+            const hr = d.getHours();
+
+            if(day === 0) {
+                alert("እሑድ እለት ወጪ ማድረግ አይቻልም!");
+                return;
+            }
+            if(hr < 9 || hr >= 21) {
+                alert("የውጪ ማዘዣ ሰዓት ከጠዋቱ 3:00 (9:00 AM) እስከ ማታ 3:00 (9:00 PM) ብቻ ነው!");
+                return;
+            }
+
+            const netBalance = currentUser.balance - amt;
+            const txnId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+
+            const withdrawRequest = {
+                type: "Withdrawal",
+                amount: amt,
+                status: "Pending",
+                timestamp: Date.now(),
+                userId: currentUserId,
+                userPhone: currentUser.phone,
+                bankInfo: currentUser.bankName + " (" + currentUser.bankAccount + ")"
+            };
+
+            database.ref('users/' + currentUserId).update({ balance: netBalance }).then(() => {
+                database.ref('transactions/' + txnId).set(withdrawRequest).then(() => {
+                    alert("የወጪ ጥያቄዎ ተመዝግቧል። 10% የባንክ አገልግሎት ተቀንሶ ገቢ ይደረጋል!");
+                    document.getElementById('withdraw-box').classList.add('hidden');
+                    document.getElementById('w-amount').value = "";
+                    document.getElementById('w-pin-confirm').value = "";
+                });
+            });
+        }
+
+        // VIP Layout & Buy Button Fixed
+        function renderVipCards() {
+            const container = document.getElementById('vip-cards-container');
+            container.innerHTML = "";
+
+            VIP_DATA.forEach(v => {
+                const dailyProfit = v.cost * 0.03;
+                const totalReturn = dailyProfit * 120;
+                const isActive = currentUser.vipLevel === v.id;
+
+                const card = document.createElement('div');
+                card.className = "vip-card" + (isActive ? " active-vip" : "");
+                card.innerHTML = `
+                    <div class="vip-header">
+                        <span>VIP ${v.id} Package</span>
+                        <span style="color:var(--accent-color)">${v.cost} ETB</span>
+                    </div>
+                    <div class="vip-body-layout">
+                        <div style="font-size:13px; color:var(--text-muted); line-height:1.5;">
+                            • ዕለታዊ ገቢ: <strong>${dailyProfit.toFixed(2)} ETB (3%)</strong><br>
+                            • አጠቃላይ ገቢ (120 ቀናት): <strong>${totalReturn.toFixed(2)} ETB</strong><br>
+                            • ሁኔታ: <strong>${isActive ? "አሁን እየሰሩበት ነው" : "ዝግ ነው"}</strong>
+                        </div>
+                        <div>
+                            <button class="vip-btn-invest" ${isActive ? "disabled" : ""} onclick="buyVipPackage(${v.id}, ${v.cost})">
+                                ${isActive ? "Active" : "Invest Now"}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function buyVipPackage(vipId, cost) {
+            if(currentUser.balance < cost) {
+                alert(`የጥቅሉ ዋጋ ${cost} ETB ነው። እባክዎ አስቀድመው በቂ ዲፖዚት ያድርጉ!`);
+                return;
+            }
+            if(currentUser.vipLevel > 0 && currentUser.vipExpiry > Date.now()) {
+                alert("በአሁኑ ሰዓት ንቁ የቪአይፒ ጥቅል አለዎት። አዲስ ለመግዛት የቀደመው 120 ቀናት ማለቅ አለበት!");
+                return;
+            }
+
+            if(confirm(`VIP ${vipId} ጥቅልን በ ${cost} ETB መግዛት ይፈልጋሉ?`)) {
+                const newBalance = currentUser.balance - cost;
+                const expiryTime = Date.now() + (120 * 24 * 60 * 60 * 1000); // 120 Days
+
+                database.ref('users/' + currentUserId).update({
+                    balance: newBalance,
+                    vipLevel: vipId,
+                    vipExpiry: expiryTime
+                }).then(() => {
+                    // Log to transaction
+                    const logId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+                    database.ref('transactions/' + logId).set({
+                        type: `VIP ${vipId} Purchase`,
+                        amount: cost,
+                        status: "Completed",
+                        timestamp: Date.now(),
+                        userId: currentUserId
+                    });
+
+                    // Referral commission trigger (Level A gets 8%)
+                    processReferralDirectBonus(currentUser.referrer, cost);
+
+                    alert(`🎉 እንኳን ደስ አለዎት! VIP ${vipId} ጥቅልን በተሳካ ሁኔታ ገዝተዋል። ለ 120 ቀናት ስራ መስራት ይችላሉ!`);
+                });
+            }
+        }
+
+        function processReferralDirectBonus(refId, packageCost) {
+            if(!refId || refId === "NONE") return;
+            database.ref('users/' + refId).once('value', (snap) => {
+                if(snap.exists()) {
+                    const parentData = snap.val();
+                    const bonus = packageCost * 0.08; // 8% Level A Commission
+                    const updatedBalance = parentData.balance + bonus;
+                    const addedSpins = (parentData.luckySpins || 0) + 1; // Award 1 wheel credit
+
+                    database.ref('users/' + refId).update({ 
+                        balance: updatedBalance,
+                        luckySpins: addedSpins
+                    }).then(() => {
+                        const bTxnId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+                        database.ref('transactions/' + bTxnId).set({
+                            type: "Referral Invite Bonus (8%)",
+                            amount: bonus,
+                            status: "Completed",
+                            timestamp: Date.now(),
+                            userId: refId
+                        });
+                    });
+                }
+            });
+        }
+
+        function renderTasks() {
+            if(currentUser.vipLevel === 0 || currentUser.vipExpiry < Date.now()) {
+                document.getElementById('task-eligible-section').classList.add('hidden');
+                document.getElementById('task-locked-section').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('task-eligible-section').classList.remove('hidden');
+            document.getElementById('task-locked-section').classList.add('hidden');
+            document.getElementById('task-vip-badge').innerText = "VIP " + currentUser.vipLevel;
+
+            const todayStr = new Date().toDateString();
+            if(currentUser.lastTaskDate === todayStr && currentUser.taskCount >= 1) {
+                document.getElementById('task-survey-inner').classList.add('hidden');
+                document.getElementById('task-completed-msg').classList.remove('hidden');
+                document.getElementById('task-count').innerText = "1/1";
+            } else {
+                document.getElementById('task-survey-inner').classList.remove('hidden');
+                document.getElementById('task-completed-msg').classList.add('hidden');
+                document.getElementById('task-count').innerText = "0/1";
+
+                const appIndex = Math.abs(currentUserId.hashCode ? currentUserId.hashCode() : 3) % APPS_LIST.length;
+                const appName = APPS_LIST[appIndex] || "Global Mobile Application";
+                document.getElementById('app-name-display').innerText = appName;
+                document.getElementById('app-logo-box').innerText = appName.charAt(0);
+            }
+        }
+
+        String.prototype.hashCode = function() {
+            let hash = 0;
+            for (let i = 0; i < this.length; i++) {
+                hash = this.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return hash;
+        };
+
+        function submitDailyTask() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+
+            if(!q1 || !q2 || !q3) {
+                alert("እባክዎ ሁሉንም የዳሰሳ ጥናት ጥያቄዎች ይመልሱ!");
+                return;
+            }
+
+            const todayStr = new Date().toDateString();
+            const currentVipObj = VIP_DATA.find(v => v.id === currentUser.vipLevel);
+            if(!currentVipObj) return;
+
+            const baseTaskReward = currentVipObj.cost * 0.03;
+            const newBalance = currentUser.balance + baseTaskReward;
+
+            database.ref('users/' + currentUserId).update({
+                balance: newBalance,
+                lastTaskDate: todayStr,
+                taskCount: 1
+            }).then(() => {
+                processTeamTaskCommission(currentUser.referrer, baseTaskReward, 1);
+                
+                const logId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+                database.ref('transactions/' + logId).set({
+                    type: "Task Revenue",
+                    amount: baseTaskReward,
+                    status: "Completed",
+                    timestamp: Date.now(),
+                    userId: currentUserId
+                });
+
+                alert(`🎉 ተግባሩን በተሳካ ሁኔታ አጠናቀዋል። ${baseTaskReward.toFixed(2)} ETB ወደ አካውንትዎ ተጨምሯል!`);
+            });
+        }
+
+        function processTeamTaskCommission(refId, baseReward, depth) {
+            if(!refId || refId === "NONE" || depth > 3) return;
+
+            database.ref('users/' + refId).once('value', (snap) => {
+                if(snap.exists()) {
+                    const pdata = snap.val();
+                    let rate = 0.01; 
+                    if(depth === 1) rate = 0.04; 
+
+                    const commission = baseReward * rate;
+                    const updatedBalance = pdata.balance + commission;
+
+                    database.ref('users/' + refId).update({ balance: updatedBalance }).then(() => {
+                        const cId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+                        database.ref('transactions/' + cId).set({
+                            type: `Task Commission Lvl ${depth === 1 ? 'A' : (depth === 2 ? 'B' : 'C')}`,
+                            amount: commission,
+                            status: "Completed",
+                            timestamp: Date.now(),
+                            userId: refId
+                        });
+
+                        processTeamTaskCommission(pdata.referrer, baseReward, depth + 1);
+                    });
+                }
+            });
+        }
+
+        function buildTeamAndTransactions() {
+            database.ref('transactions').orderByChild('userId').equalTo(currentUserId).once('value', (snap) => {
+                const tbody = document.getElementById('trans-table-body');
+                tbody.innerHTML = "";
+                if(snap.exists()) {
+                    const dict = snap.val();
+                    Object.keys(dict).reverse().forEach(k => {
+                        const item = dict[k];
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${item.type}</strong></td>
+                            <td>${item.amount.toFixed(2)}</td>
+                            <td style="color:${item.status === 'Completed'?'var(--secondary-color)':'var(--accent-color)'}">${item.status}</td>
+                            <td><small>${new Date(item.timestamp).toLocaleDateString()}</small></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            });
+
+            const teamBody = document.getElementById('team-table-body');
+            teamBody.innerHTML = "";
+            
+            database.ref('users').orderByChild('referrer').equalTo(currentUserId).once('value', (snapA) => {
+                if(snapA.exists()) {
+                    Object.keys(snapA.val()).forEach(keyA => {
+                        const nodeA = snapA.val()[keyA];
+                        appendTeamRow(nodeA.phone, "A", nodeA.uid);
+
+                        database.ref('users').orderByChild('referrer').equalTo(nodeA.uid).once('value', (snapB) => {
+                            if(snapB.exists()) {
+                                Object.keys(snapB.val()).forEach(keyB => {
+                                    const nodeB = snapB.val()[keyB];
+                                    appendTeamRow(nodeB.phone, "B", nodeB.uid);
+
+                                    database.ref('users').orderByChild('referrer').equalTo(nodeB.uid).once('value', (snapC) => {
+                                        if(snapC.exists()) {
+                                            Object.keys(snapC.val()).forEach(keyC => {
+                                                const nodeC = snapC.val()[keyC];
+                                                appendTeamRow(nodeC.phone, "C", nodeC.uid);
+                                            });
+                                        }
+                                    });
+                                });
+                            }
+                        });
+                    });
+                }
+            });
+        }
+
+        function appendTeamRow(phone, level, uId) {
+            const teamBody = document.getElementById('team-table-body');
+            const hiddenPhone = phone.substring(0, 4) + "****" + phone.substring(phone.length - 2);
+            
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${hiddenPhone}</td>
+                <td><span class="chip" style="background:#444; padding:2px 6px;">Level ${level}</span></td>
+                <td>${level === 'A' ? '8%' : '1%'}</td>
+                <td>${level === 'A' ? '4%' : '1%'}</td>
+            `;
+            teamBody.appendChild(tr);
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('gaqa_uid');
+            location.reload();
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheel-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const numSegments = WHEEL_REWARDS.length;
+            const anglePerSegment = (2 * Math.PI) / numSegments;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSegments; i++) {
+                const startAngle = i * anglePerSegment;
+                const endAngle = startAngle + anglePerSegment;
+
+                ctx.beginPath();
+                ctx.moveTo(150, 150);
+                ctx.arc(150, 150, 140, startAngle, endAngle);
+                ctx.fillStyle = WHEEL_COLORS[i];
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(150, 150);
+                ctx.rotate(startAngle + anglePerSegment / 2);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 11px Arial";
+                ctx.textAlign = "right";
+                
+                let rewardText = WHEEL_REWARDS[i];
+                if(rewardText >= 1000) {
+                    rewardText = (rewardText / 1000) + "k";
+                }
+                ctx.fillText(rewardText + " ETB", 130, 5);
+                ctx.restore();
+            }
+        }
+
+        function spinLuckyWheel() {
+            if (isWheelSpinning) return;
+
+            if (!currentUser.luckySpins || currentUser.luckySpins <= 0) {
+                alert("የማዞሪያ ዕድል የሎትም! ተሽከርካሪን ለማግኘት እባክዎ የ A ደረጃ (Level A) አባል ይጋብዙ።");
+                return;
+            }
+
+            const remainingSpins = currentUser.luckySpins - 1;
+            isWheelSpinning = true;
+
+            database.ref('users/' + currentUserId).update({ luckySpins: remainingSpins }).then(() => {
+                
+                database.ref('users').orderByChild('referrer').equalTo(currentUserId).once('value', (snap) => {
+                    let targetVip = 1; 
+                    
+                    if (snap.exists()) {
+                        const invitedUsers = Object.values(snap.val());
+                        if(invitedUsers.length > 0) {
+                            const latestInvited = invitedUsers[invitedUsers.length - 1];
+                            if(latestInvited.vipLevel && latestInvited.vipLevel > 0) {
+                                targetVip = latestInvited.vipLevel;
+                            }
+                        }
+                    }
+
+                    if (targetVip < 1) targetVip = 1;
+                    if (targetVip > 10) targetVip = 10;
+
+                    const targetIndex = targetVip - 1; 
+                    const calculatedReward = WHEEL_REWARDS[targetIndex];
+
+                    const canvas = document.getElementById('wheel-canvas');
+                    const numSegments = WHEEL_REWARDS.length;
+                    const anglePerSegment = 360 / numSegments;
+
+                    const targetAngle = 270 - (targetIndex * anglePerSegment) - (anglePerSegment / 2);
+                    const totalRotationDegrees = (360 * 5) + targetAngle; 
+
+                    canvas.style.transform = `rotate(${totalRotationDegrees}deg)`;
+
+                    setTimeout(() => {
+                        canvas.style.transition = 'none';
+                        const finalDegreeOffset = totalRotationDegrees % 360;
+                        canvas.style.transform = `rotate(${finalDegreeOffset}deg)`;
+                        setTimeout(() => { canvas.style.transition = 'transform 5s cubic-bezier(0.1, 0.8, 0.2, 1)'; }, 50);
+
+                        const finalWalletBalance = currentUser.balance + calculatedReward;
+                        
+                        database.ref('users/' + currentUserId).update({ balance: finalWalletBalance }).then(() => {
+                            const spinTxnId = "TXN" + Math.floor(100000 + Math.random() * 900000);
+                            database.ref('transactions/' + spinTxnId).set({
+                                type: "Lucky Wheel Bonus",
+                                amount: calculatedReward,
+                                status: "Completed",
+                                timestamp: Date.now(),
+                                userId: currentUserId
+                            });
+
+                            alert(`🎉 ዕድለኛ! ተሽከርካሪው VIP ${targetVip} ላይ አርፏል። የቀን ገቢው ${calculatedReward} ETB ወደ ዋና አካውንትዎ ተደምሯል!`);
+                            isWheelSpinning = false;
+                        });
+
+                    }, 5000);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
