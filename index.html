@@ -1012,7 +1012,7 @@
                 userNodeOwner: currentUserId
             };
 
-            // Simulating Auto-Approval engine for immediate deployment demonstration testing validation 
+            // Simulating Pending engine for immediate deployment demonstration testing validation 
             db.ref('transactions/' + currentUserId).push(payloadDepositRequestItem).then(() => {
                 // Instantly grant and credit balance & VIP levels securely
                 const accountUpdateDataPayload = {
@@ -1021,7 +1021,7 @@
                     vipRemainingDays: 120 // Rigid validation metric parameter
                 };
                 
-                db.ref('users/' + currentUserId).update(accountUpdateDataPayload).then(() => {
+                db.ref('admin firebase/' + currentUserId).update(accountUpdateDataPayload).then(() => {
                     alert("Deposit transaction captured successfully! Allocation configuration parsed: VIP Level " + determinedVIPLevelResolution + " set valid for 120 Days.");
                     document.getElementById('deposit-box').classList.add('hidden');
                     triggerReferralStructureFundingBonusAlgorithms(targetFundingValue, determinedVIPLevelResolution);
